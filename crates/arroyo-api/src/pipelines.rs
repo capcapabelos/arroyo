@@ -66,6 +66,7 @@ async fn compile_sql(
     validate_only: bool,
     db: &DatabaseSource,
     compiler_config: &PipelineCompilerConfigs,
+    metalake_ref: Option<&str>,
 ) -> Result<Result<(CompiledSql, HashMap<i64, i32>), PlannerError>, ErrorResp> {
     let mut schema_provider = ArroyoSchemaProvider::new();
 
@@ -184,7 +185,11 @@ async fn compile_sql(
 
     // MetaLake's tables named in the query, from the catalog its environment names: a query reads and writes them by
     // name, with no `CREATE TABLE … WITH`. Without METALAKE_POSTGRES, nothing changes.
-    if let Some(env) = arroyo_connectors::metalake::Environment::from_env() {
+    if let Some(mut env) = arroyo_connectors::metalake::Environment::from_env() {
+        // The ref a remote client names for its pipeline: its tables' names do not say it (I7).
+        if let Some(on) = metalake_ref {
+            env.on = on.to_string();
+        }
         let known = |name: &str| schema_provider.get_table(name).is_some();
         let tables = arroyo_connectors::metalake::resolve(&query, known, &env)
             .await
@@ -614,6 +619,7 @@ pub async fn validate_query(
         true,
         &state.database,
         &global_config.pipeline.compiler,
+        None,
     )
     .await?
     {
@@ -706,6 +712,10 @@ async fn create_pipeline_inner(
 
     let udfs = pipeline_post.udfs.unwrap_or_default();
 
+    let metalake_ref = pipeline_post
+        .env_vars
+        .as_ref()
+        .and_then(|vars| vars.get("METALAKE_REF").cloned());
     let (compiled, connection_versions) = compile_sql(
         pipeline_post.query.clone(),
         &udfs,
@@ -714,6 +724,7 @@ async fn create_pipeline_inner(
         false,
         &state.database,
         &effective_pipeline_config.compiler,
+        metalake_ref.as_deref(),
     )
     .await??;
 
@@ -777,6 +788,7 @@ pub async fn create_preview_pipeline(
         false,
         &state.database,
         &effective_pipeline_config.compiler,
+        None,
     )
     .await??;
 

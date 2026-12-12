@@ -43,8 +43,8 @@ itertools = { workspace = true }
 sqlparser = { workspace = true}
 
 [dev-dependencies]
-metalake-arroyo = { git = "https://github.com/metalakeorg/metalake", rev = "7ad9ea8e99453fe8f0848405475c7e4720778911" }
-metalake = { git = "https://github.com/metalakeorg/metalake", rev = "7ad9ea8e99453fe8f0848405475c7e4720778911" }
+metalake-arroyo = { git = "https://github.com/metalakeorg/metalake", rev = "ef8a8bfcfecf794d1333435f84c89f671c7b3749" }
+metalake = { git = "https://github.com/metalakeorg/metalake", rev = "ef8a8bfcfecf794d1333435f84c89f671c7b3749" }
 test-log = {version = "0.2.15", default-features = false, features = ["trace"]}
 rstest = { version = "0.25" }
 

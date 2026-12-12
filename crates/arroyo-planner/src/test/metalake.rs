@@ -51,7 +51,7 @@ async fn test_metalake_rows_unroll() {
 
     // 1 inserted, 2 deleted, then 2 inserted again
     let rows = core_rows(&[1, 2, 2], &["insert", "delete", "insert"], &[5, 6, 7]);
-    let enveloped = metalake_arroyo::envelope::envelope(&rows, &out).unwrap();
+    let enveloped = metalake_arroyo::envelope::envelope(&rows, &out, "orders").unwrap();
     let input = DataSourceExec::new(Arc::new(
         MemorySourceConfig::try_new(&[vec![enveloped]], schema, None).unwrap(),
     ));
@@ -116,7 +116,8 @@ async fn test_metalake_names_resolved() {
     let catalog = Catalog::init(config, None).await.unwrap();
     let main = catalog.branch("main").await.unwrap();
     main.transaction()
-        .create_namespace(&["shop"])
+        .create_namespace(&["default"])
+        .create_namespace(&["default", "shop"])
         .commit()
         .await
         .unwrap();
@@ -128,7 +129,7 @@ async fn test_metalake_names_resolved() {
         let (tx, _) = main
             .transaction()
             .create_table(NewTable {
-                namespace: &["shop"],
+                namespace: &["default", "shop"],
                 name,
                 schema: &Schema::new(fields),
                 location: None,
@@ -146,6 +147,7 @@ async fn test_metalake_names_resolved() {
         schema,
         auth: None,
         storage: vec![],
+        on: "main".into(),
     };
     let query = "INSERT INTO shop.totals SELECT k, count(*) AS orders FROM shop.orders GROUP BY k";
     let mut provider = ArroyoSchemaProvider::new();

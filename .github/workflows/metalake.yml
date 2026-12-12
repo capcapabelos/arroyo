@@ -26,6 +26,8 @@ jobs:
     timeout-minutes: 120
     env:
       DATABASE_URL: postgres://postgres@localhost:5432/postgres
+      # The vendored cyrus-sasl predates C23, which the runner's GCC now defaults to.
+      CFLAGS: -std=gnu17
     steps:
       - uses: actions/checkout@v4
       - name: Room on the disk

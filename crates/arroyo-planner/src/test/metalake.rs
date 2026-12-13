@@ -116,8 +116,8 @@ async fn test_metalake_names_resolved() {
     let catalog = Catalog::init(config, None).await.unwrap();
     let main = catalog.branch("main").await.unwrap();
     main.transaction()
-        .create_namespace(&["default"])
-        .create_namespace(&["default", "shop"])
+        .create_namespace(&["workspace"])
+        .create_namespace(&["workspace", "shop"])
         .commit()
         .await
         .unwrap();
@@ -129,7 +129,7 @@ async fn test_metalake_names_resolved() {
         let (tx, _) = main
             .transaction()
             .create_table(NewTable {
-                namespace: &["default", "shop"],
+                namespace: &["workspace", "shop"],
                 name,
                 schema: &Schema::new(fields),
                 location: None,

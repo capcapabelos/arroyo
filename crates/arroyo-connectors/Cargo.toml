@@ -90,7 +90,7 @@ aws-sdk-kinesis = { version = "1.95" }
 aws-config = { workspace = true }
 
 # MetaLake
-metalake-arroyo = { git = "https://github.com/metalakeorg/metalake", rev = "ef8a8bfcfecf794d1333435f84c89f671c7b3749" }
+metalake-arroyo = { git = "https://github.com/metalakeorg/metalake", rev = "c25eaad015f64a4ebd0251e257ad77dc5791683c" }
 
 # Filesystem
 parquet = { workspace = true, features = ["async"] }

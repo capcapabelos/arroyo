@@ -7170,7 +7170,7 @@ dependencies = [
 [[package]]
 name = "metalake"
 version = "0.0.0"
-source = "git+https://github.com/metalakeorg/metalake?rev=c25eaad015f64a4ebd0251e257ad77dc5791683c#c25eaad015f64a4ebd0251e257ad77dc5791683c"
+source = "git+https://github.com/metalakeorg/metalake?rev=4280e2def0ad1d2de54e16c8030faa1c7428b1e5#4280e2def0ad1d2de54e16c8030faa1c7428b1e5"
 dependencies = [
  "arrow-array",
  "arrow-schema",
@@ -7201,7 +7201,7 @@ dependencies = [
 [[package]]
 name = "metalake-arroyo"
 version = "0.0.0"
-source = "git+https://github.com/metalakeorg/metalake?rev=c25eaad015f64a4ebd0251e257ad77dc5791683c#c25eaad015f64a4ebd0251e257ad77dc5791683c"
+source = "git+https://github.com/metalakeorg/metalake?rev=4280e2def0ad1d2de54e16c8030faa1c7428b1e5#4280e2def0ad1d2de54e16c8030faa1c7428b1e5"
 dependencies = [
  "anyhow",
  "arrow-array",
@@ -7236,7 +7236,7 @@ dependencies = [
 [[package]]
 name = "metalake-errors"
 version = "0.0.0"
-source = "git+https://github.com/metalakeorg/metalake?rev=c25eaad015f64a4ebd0251e257ad77dc5791683c#c25eaad015f64a4ebd0251e257ad77dc5791683c"
+source = "git+https://github.com/metalakeorg/metalake?rev=4280e2def0ad1d2de54e16c8030faa1c7428b1e5#4280e2def0ad1d2de54e16c8030faa1c7428b1e5"
 dependencies = [
  "metalake-errors-gen",
  "serde_json",
@@ -7245,7 +7245,7 @@ dependencies = [
 [[package]]
 name = "metalake-errors-gen"
 version = "0.0.0"
-source = "git+https://github.com/metalakeorg/metalake?rev=c25eaad015f64a4ebd0251e257ad77dc5791683c#c25eaad015f64a4ebd0251e257ad77dc5791683c"
+source = "git+https://github.com/metalakeorg/metalake?rev=4280e2def0ad1d2de54e16c8030faa1c7428b1e5#4280e2def0ad1d2de54e16c8030faa1c7428b1e5"
 dependencies = [
  "regex",
  "toml_edit 0.25.21+spec-1.1.0",
@@ -7254,7 +7254,7 @@ dependencies = [
 [[package]]
 name = "metalake-errors-transport"
 version = "0.0.0"
-source = "git+https://github.com/metalakeorg/metalake?rev=c25eaad015f64a4ebd0251e257ad77dc5791683c#c25eaad015f64a4ebd0251e257ad77dc5791683c"
+source = "git+https://github.com/metalakeorg/metalake?rev=4280e2def0ad1d2de54e16c8030faa1c7428b1e5#4280e2def0ad1d2de54e16c8030faa1c7428b1e5"
 dependencies = [
  "metalake-errors",
  "metalake-errors-gen",
@@ -7266,7 +7266,7 @@ dependencies = [
 [[package]]
 name = "metalake-pg"
 version = "0.0.0"
-source = "git+https://github.com/metalakeorg/metalake?rev=c25eaad015f64a4ebd0251e257ad77dc5791683c#c25eaad015f64a4ebd0251e257ad77dc5791683c"
+source = "git+https://github.com/metalakeorg/metalake?rev=4280e2def0ad1d2de54e16c8030faa1c7428b1e5#4280e2def0ad1d2de54e16c8030faa1c7428b1e5"
 dependencies = [
  "deadpool-postgres",
  "futures-util",
@@ -8963,7 +8963,7 @@ dependencies = [
  "indoc",
  "libc",
  "memoffset",
- "parking_lot 0.12.4",
+ "parking_lot 0.11.2",
  "portable-atomic",
  "pyo3-build-config",
  "pyo3-ffi",
